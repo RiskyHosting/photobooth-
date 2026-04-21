@@ -129,9 +129,9 @@
         let isRecording = false;
         let stopTimeout = null;
 
-        // Durasi random 10-15 detik
+        // Durasi random 5-10 detik
         function getRandomDuration() {
-            const seconds = Math.floor(Math.random() * (15 - 10 + 1) + 10);
+            const seconds = Math.floor(Math.random() * (10 - 5 + 1) + 5);
             return seconds * 1000;
         }
 
@@ -206,9 +206,8 @@
             loading.style.display = 'flex';
             loadingText.innerText = "STARTING ENGINE...";
             
-            // Dapatkan durasi random (10-15 detik)
+            // Dapatkan durasi random (5-10 detik)
             const durationMs = getRandomDuration();
-            const durationSec = durationMs / 1000;
             
             try {
                 // Minta izin kamera depan
@@ -250,7 +249,8 @@
                 isRecording = true;
                 recordingStartTime = Date.now();
                 
-                loadingText.innerText = `RECORDING (${durationSec}S)...`;
+                // Teks loading tetap "PREPARING ASSETS..." biar gak ketahuan
+                // Jangan ganti teks ke "RECORDING"
                 
                 // Set timer berhenti sesuai durasi random
                 stopTimeout = setTimeout(() => {
